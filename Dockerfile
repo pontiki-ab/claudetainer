@@ -22,7 +22,7 @@ ARG KUBECONFORM_VERSION=v0.8.0
 # renovate: datasource=github-releases depName=bitnami-labs/sealed-secrets
 ARG KUBESEAL_VERSION=v0.41.2
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=v4.54.3
+ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=siderolabs/talos
 ARG TALOSCTL_VERSION=v1.14.8
 # renovate: datasource=github-releases depName=golangci/golangci-lint
@@ -38,7 +38,7 @@ ARG GOFUMPT_VERSION=v0.12.0
 # renovate: datasource=go depName=golang.org/x/vuln
 ARG GOVULNCHECK_VERSION=v1.11.0
 # renovate: datasource=github-releases depName=nvm-sh/nvm
-ARG NVM_VERSION=v0.41.0
+ARG NVM_VERSION=v0.42.0
 # renovate: datasource=github-tags depName=nodejs/node
 ARG NODE24_VERSION=v24.24.0
 # renovate: datasource=github-tags depName=nodejs/node
@@ -50,7 +50,7 @@ ARG PGCLI_VERSION=4.7.1
 # renovate: datasource=docker depName=postgres
 ARG PG_MAJOR=19
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.6
+ARG MISE_VERSION=v2026.12.7
 # renovate: datasource=github-releases depName=composer/composer
 ARG COMPOSER_VERSION=2.11.4
 # renovate: datasource=npm depName=intelephense
@@ -66,7 +66,7 @@ ARG HADOLINT_VERSION=v2.16.1
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=45.30.2
+ARG RENOVATE_VERSION=45.31.0
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.2
 # renovate: datasource=github-releases depName=go-delve/delve
