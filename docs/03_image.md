@@ -32,7 +32,7 @@ Every version is an `ARG` at the top of the `Dockerfile`, with a `# renovate:` l
 | PHP | PHP 8.3 to 8.6 from packages.sury.org, linked into mise, 8.6 the default. Composer, Xdebug and PCOV, Intelephense |
 | Build | build-essential, pkg-config, python3, perl |
 | Lint | shellcheck, shfmt, actionlint, hadolint, yamllint, prettier, Renovate |
-| Databases | psql 18 from PGDG, pgcli, sqlite3 |
+| Databases | psql 19 from PGDG, pgcli, sqlite3 |
 | Base extras | file, wget, zip, a `uvx` wrapper around `uv tool run` |
 | Browser | Playwright Chromium and the Playwright MCP server |
 | Metrics | `login-exporter`, built from `cmd/login-exporter/` in a Go stage of the same Dockerfile |

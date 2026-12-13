@@ -29,7 +29,7 @@ No sudo, no apt. Put a missing tool in `~/.local/bin`, or add it to the image wi
 | Kubernetes | kubectl, helm 4, kustomize, kubeconform, kubeseal, kubectx, kubens, k9s |
 | Talos | talosctl |
 | Lint | shellcheck, shfmt, actionlint, hadolint, yamllint, prettier, renovate, renovate-config-validator |
-| Databases | psql 18, pgcli, sqlite3 |
+| Databases | psql 19, pgcli, sqlite3 |
 | Browser | headless Chromium through the Playwright MCP server |
 | Plugins | gopls-lsp, php-lsp, feature-dev, context7, playwright |
 
