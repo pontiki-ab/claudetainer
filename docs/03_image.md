@@ -28,7 +28,7 @@ Every version is an `ARG` at the top of the `Dockerfile`, with a `# renovate:` l
 | Kubernetes | kubectl, helm 4, kustomize, kubeconform, kubeseal, yq, kubectx, kubens, k9s |
 | Talos | talosctl |
 | Go | Go, gopls, golangci-lint, gofumpt, govulncheck, oapi-codegen, delve |
-| Node | nvm with Node 24 and 26, 26 the default |
+| Node | nvm with Node 26 |
 | PHP | PHP 8.3 to 8.6 from packages.sury.org, linked into mise, 8.6 the default. Composer, Xdebug and PCOV, Intelephense |
 | Build | build-essential, pkg-config, python3, perl |
 | Lint | shellcheck, shfmt, actionlint, hadolint, yamllint, prettier, Renovate |
@@ -73,8 +73,8 @@ config, `files/claude/` of the chart. The start script copies it into `~/.claude
   Renovate PR.
 - **Not airlock's image.** airlock is built for `docker run` on a Mac: it is arm64 only, starts as root and
   seeds config from bind mounts.
-- **nvm with 24 and 26.** Your repos pin Node 24 in `.nvmrc`, and CI runs that. 26 is the default for everything
-  else.
+- **nvm with Node 26.** Every repo pins 26 in `.nvmrc`, and CI runs that. nvm stays, so a session can install
+  another version for one repo.
 - **PHP from packages.sury.org, linked into mise.** packages.sury.org is the apt repository of the Debian PHP
   maintainer. It has PHP 8.3 to 8.6 for Ubuntu 26.04 on amd64 and arm64, with pdo_pgsql, pdo_sqlite, Xdebug and
   PCOV. Its older Launchpad PPA has no 26.04 builds. `mise link` registers each `/usr/bin/phpX.Y` as the mise
@@ -98,8 +98,8 @@ config, `files/claude/` of the chart. The start script copies it into `~/.claude
   phar, which runs on the PHP that mise selects.
 - **Lint tools in the image.** Sessions installed shellcheck, shfmt, actionlint, hadolint and yamllint by hand,
   again and again. These run the same checks as the org's shell and yaml CI jobs before a push.
-- **Renovate on Node 24.** Renovate refuses any other Node. Its wrappers in `/usr/local/bin` call Node 24
-  directly, so the session's default Node does not matter.
+- **Renovate on the image's Node.** Renovate runs only on the Node majors its engines field names. Its wrappers in
+  `/usr/local/bin` call `/opt/nvm/current/bin/node`, so a Node that a session installs with nvm does not reach it.
 - **build-essential.** Without a C compiler, `go test -race` fails, and the org's go-ci and Makefile template
   run tests with `-race`.
 - **No act.** The pod has no Docker daemon. The pod variant of the git-commit skill reads GitHub Actions results

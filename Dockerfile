@@ -40,8 +40,6 @@ ARG GOVULNCHECK_VERSION=v1.11.0
 # renovate: datasource=github-releases depName=nvm-sh/nvm
 ARG NVM_VERSION=v0.42.0
 # renovate: datasource=github-tags depName=nodejs/node
-ARG NODE24_VERSION=v24.24.0
-# renovate: datasource=github-tags depName=nodejs/node
 ARG NODE26_VERSION=v26.15.0
 # renovate: datasource=npm depName=npm
 ARG NPM_VERSION=11.21.3
@@ -195,7 +193,6 @@ RUN export PATH="/usr/local/go/bin:${PATH}" GOFLAGS=-trimpath GOBIN=/usr/local/b
 # sessions and vanish on restart. /opt/nvm/current is the default Node for processes that never load nvm.
 # The npm that ships with each Node bundles an undici and a brace-expansion with fixable CVEs, so install a pinned npm.
 ARG NVM_VERSION
-ARG NODE24_VERSION
 ARG NODE26_VERSION
 ARG NPM_VERSION
 ENV NVM_DIR=/opt/nvm
@@ -204,8 +201,6 @@ RUN mkdir -p "${NVM_DIR}" \
     && curl -fsSL "https://raw.githubusercontent.com/nvm-sh/nvm/${NVM_VERSION}/install.sh" | PROFILE=/dev/null bash \
     && unset NPM_CONFIG_PREFIX \
     && . "${NVM_DIR}/nvm.sh" \
-    && nvm install "${NODE24_VERSION}" \
-    && nvm exec "${NODE24_VERSION}" npm install -g --no-audit --no-fund "npm@${NPM_VERSION}" \
     && nvm install "${NODE26_VERSION}" \
     && nvm exec "${NODE26_VERSION}" npm install -g --no-audit --no-fund "npm@${NPM_VERSION}" \
     && nvm alias default "${NODE26_VERSION}" \
@@ -274,13 +269,12 @@ RUN npm install --prefix /opt/prettier --no-audit --no-fund "prettier@${PRETTIER
     && chmod -R a+rX /opt/prettier \
     && rm -rf /root/.npm
 
-# Renovate refuses any Node but 24, so its commands run on Node 24 whatever the session's default is.
+# Renovate runs only on the Node majors its engines field names, so its commands use the image's Node, whatever
+# Node a session installs with nvm.
 ARG RENOVATE_VERSION
-ARG NODE24_VERSION
-RUN node24="${NVM_DIR}/versions/node/${NODE24_VERSION}/bin" \
-    && PATH="${node24}:${PATH}" npm install --prefix /opt/renovate --no-audit --no-fund "renovate@${RENOVATE_VERSION}" \
+RUN npm install --prefix /opt/renovate --no-audit --no-fund "renovate@${RENOVATE_VERSION}" \
     && for bin in renovate renovate-config-validator; do \
-         printf '#!/bin/sh\nexec %s/node /opt/renovate/node_modules/.bin/%s "$@"\n' "${node24}" "${bin}" > "/usr/local/bin/${bin}"; \
+         printf '#!/bin/sh\nexec %s/node /opt/renovate/node_modules/.bin/%s "$@"\n' "${NVM_DIR}/current/bin" "${bin}" > "/usr/local/bin/${bin}"; \
          chmod 0755 "/usr/local/bin/${bin}"; \
        done \
     && chmod -R a+rX /opt/renovate \
