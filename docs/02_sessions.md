@@ -60,6 +60,14 @@ claude.ai like any other session.
 4. It starts `claude --bg --remote-control` there. The session shows in claude.ai as `<name> <time>`.
 5. `bg-sessions.sh pin` pins the new session.
 
+A job that passes a title as the second argument keeps one session for all its runs. Example: a daily issue digest
+with the title `GH issues`. The script keeps the claude.ai ID of that session in `~/.claude/scheduled/<name>.session`.
+
+- While claude.ai has not archived or deleted that session, a run posts the prompt to it as a peer message.
+- Otherwise the run starts a new session as above, with the title as its name, and stores its ID.
+- A run whose status check fails ends with an error and starts nothing.
+- To adopt a session that you opened in claude.ai, write its `cse_` ID into the file.
+
 Background sessions run under Claude Code's own supervisor process inside the pod, apart from the
 `claude remote-control` server. A pinned session stays connected until you archive it, like a claude.ai session:
 
@@ -78,6 +86,9 @@ Background sessions run under Claude Code's own supervisor process inside the po
   [06_access.md](06_access.md).
 - **Schedule and prompt in the chart, the start script in the image.** The prompt is personal. The way to start
   a session is the same for every user.
+- **One session per job, as an option.** A digest that runs every day reads better as one conversation, and it
+  holds 300 MiB once instead of once per run. The ID file, not the title, finds the session, because claude.ai
+  titles are not unique. The prompt arrives through the same endpoint as the wake message.
 - **A gate script decides if a scheduled session starts.** A check that rarely finds work can run every hour.
   The gate costs a few queries, and Claude runs only when there is work. The gate runs in the pod, so it has
   the pod's gh login and network access.
