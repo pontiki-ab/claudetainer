@@ -45,20 +45,14 @@
       extractVersion: "^kustomize/(?<version>.+)$",
     },
     {
-      // Two ARGs track nodejs/node. Each stays on its own major, which the image offers through nvm.
-      description: "node 24 stays on 24",
-      matchDepNames: ["nodejs/node"],
-      matchCurrentValue: "/^v24\\./",
-      allowedVersions: "/^v24\\./",
-    },
-    {
+      // A Node major moves by hand, together with the ARG name and every repo's .nvmrc.
       description: "node 26 stays on 26",
       matchDepNames: ["nodejs/node"],
       matchCurrentValue: "/^v26\\./",
       allowedVersions: "/^v26\\./",
     },
     {
-      description: "npm stays on 11, the major both Node lines ship",
+      description: "npm stays on 11, the major Node 26 ships",
       matchDepNames: ["npm"],
       allowedVersions: "/^11\\./",
     },

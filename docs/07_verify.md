@@ -21,7 +21,7 @@ Each one names what changes when it fails.
 | 14 | vmagent scrapes the login exporter, and Grafana loads the rule `claudetainer-login-expiring` | TODO |
 
 Already confirmed in a local container: headless Chromium starts without a sandbox, commits are signed, nvm
-switches between 24 and 26, `npm install -g` works, the hooks create and sweep folders, and the start script syncs
+loads Node 26, `npm install -g` works, the hooks create and sweep folders, and the start script syncs
 a ConfigMap layout.
 
 ## 1. Login from the sealed token

@@ -130,7 +130,7 @@ expect node "$(arg NODE26_VERSION)"
 expect node-path /opt/nvm/current/bin/node
 expect npm "$(arg NPM_VERSION)"
 expect nvm "$(arg NVM_VERSION | sed 's/^v//')"
-expect nvm-ls "$(arg NODE24_VERSION)"
+expect nvm-ls "$(arg NODE26_VERSION)"
 expect mise "$(arg MISE_VERSION | sed 's/^v//') "
 expect php-path /opt/mise/shims/php
 expect php-default "PHP 8.6."
