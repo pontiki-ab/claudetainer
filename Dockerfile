@@ -2,9 +2,9 @@
 
 # Global scope. Redeclare each ARG bare above the RUN that uses it, so a bump rebuilds from there down.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_VERSION=2.1.347
+ARG CLAUDE_VERSION=2.1.348
 # renovate: datasource=git-refs depName=https://github.com/anthropics/claude-plugins-official branch=main
-ARG CLAUDE_PLUGINS_REF=13c93bde72a6e3b1d001eab1bec73f9177f4fe1c
+ARG CLAUDE_PLUGINS_REF=2495147df4e7bba2ecf3365c8ddd2a5e0e3bf7c5
 # renovate: datasource=npm depName=@playwright/mcp
 ARG PLAYWRIGHT_MCP_VERSION=0.0.87
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
@@ -48,7 +48,7 @@ ARG PGCLI_VERSION=4.7.1
 # renovate: datasource=docker depName=postgres
 ARG PG_MAJOR=19
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.8
+ARG MISE_VERSION=v2026.12.9
 # renovate: datasource=github-releases depName=composer/composer
 ARG COMPOSER_VERSION=2.11.4
 # renovate: datasource=npm depName=intelephense
@@ -64,14 +64,14 @@ ARG HADOLINT_VERSION=v2.16.1
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=45.35.2
+ARG RENOVATE_VERSION=45.38.0
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.3
 # renovate: datasource=github-releases depName=go-delve/delve
 ARG DELVE_VERSION=v1.27.2
 
 # Cross-compiles on the build machine's architecture, so this stage needs no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS exporter
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:e721a25341dede69b3663852da9a94e5e0fba7441ec4408b562b50aff5a41523 AS exporter
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
