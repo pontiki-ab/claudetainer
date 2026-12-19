@@ -7,7 +7,7 @@ in [runbooks/02_sessions.md](runbooks/02_sessions.md).
 
 | Path | Holds | Removed by |
 |---|---|---|
-| `/workspace/sessions/home/` | the server's own folder, and the session it pre-creates at start | never, it is fixed |
+| `/workspace/sessions/home/` | the server's own folder, and the session it creates at start | never, it is fixed |
 | `/workspace/sessions/home/*` | whatever that session cloned | the sweep, 30 days after the newest file changed |
 | `/workspace/sessions/bridge-<id>/` | one on-demand session: its clones | the sweep, once claude.ai reports the session archived or deleted |
 | `/workspace/sessions/scheduled-<name>-<time>/` | one scheduled session: its clones | the sweep, once claude.ai reports the session archived or deleted |
@@ -107,6 +107,12 @@ Background sessions run under Claude Code's own supervisor process inside the po
 - **The status copied by a preStop hook.** Claude Code deletes its status file on a clean exit. So the chart's
   preStop hook runs `wake.sh save` before Kubernetes stops the container. A killed process leaves its file behind,
   so after an out-of-memory kill `wake.sh run` reads the files of the processes started since the last start.
+- **The server's own session archived at start.** At each start the server creates an empty session in
+  `/workspace/sessions/home/`, unless the one from the last start is still open. Each image release restarts the
+  pod, so an empty session would appear every day. `archive-server-session.sh` archives the new one through
+  `POST /v1/code/sessions/<id>/archive`, an undocumented endpoint. The server keeps working with its session
+  archived, and the next start reconnects every other session. `--no-create-session-in-dir` does not work here. With it
+  the server did not find its claude.ai environment again, and every session went offline.
 - **The wake message through an undocumented endpoint.** `POST /v1/code/sessions/<id>/events` is what claude.ai
   posts a typed message to. The session sees the message as sent by another session, so it never takes it as
   your answer.

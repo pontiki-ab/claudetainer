@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Sourced by sweep.sh, bg-sessions.sh and wake.sh. Asks claude.ai for a session's state, or sends it a message.
+# Sourced by sweep.sh, bg-sessions.sh, wake.sh and archive-server-session.sh. Asks claude.ai for a session's state,
+# sends it a message or archives it.
 # The caller defines log().
 
 # ---- knobs ----
 API=https://api.anthropic.com # where claude.ai answers for a session
 
 CONFIG="${CLAUDE_CONFIG_DIR:-/home/agent/.claude}"
+# The server writes this when it registers. The folder name follows SERVER_DIR in claudetainer-start.
+# shellcheck disable=SC2034 # wake.sh and archive-server-session.sh read it
+POINTER="$CONFIG/projects/-workspace-sessions-home/bridge-pointer.json"
 
 # The running claude process refreshes this token. A refresh here would spend the refresh token, which works once.
 load_token() {
@@ -40,4 +44,11 @@ post_message() {
   curl -sS -m 15 -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $token" \
     -H 'anthropic-version: 2023-06-01' -H 'content-type: application/json' -d "$body" \
     "$API/v1/code/sessions/${1/#session_/cse_}/events" || echo 000
+}
+
+# Undocumented: the endpoint claude.ai calls when you archive a session. Prints the HTTP status.
+archive_session() {
+  curl -sS -m 15 -o /dev/null -w '%{http_code}' -X POST -H "Authorization: Bearer $token" \
+    -H 'anthropic-version: 2023-06-01' -H 'content-type: application/json' -d '{}' \
+    "$API/v1/code/sessions/${1/#session_/cse_}/archive" || echo 000
 }
