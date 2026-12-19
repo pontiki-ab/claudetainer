@@ -134,6 +134,4 @@ keep_environment
 /usr/local/lib/claudetainer/wake.sh run &
 
 cd "$SERVER_DIR"
-# Without --no-create-session-in-dir the server opens an empty session at each start.
-# Each daily image release restarts the pod, so that added an empty session every day.
-exec claude remote-control --spawn worktree --no-create-session-in-dir --permission-mode bypassPermissions
+exec claude remote-control --spawn worktree --permission-mode bypassPermissions
