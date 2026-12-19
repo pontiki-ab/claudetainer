@@ -7,8 +7,8 @@ in [runbooks/02_sessions.md](runbooks/02_sessions.md).
 
 | Path | Holds | Removed by |
 |---|---|---|
-| `/workspace/sessions/home/` | the server's own folder, and the session it pre-creates at start | never, it is fixed |
-| `/workspace/sessions/home/*` | whatever that session cloned | the sweep, 30 days after the newest file changed |
+| `/workspace/sessions/home/` | the server's own folder. It holds sessions from when the server still opened one at each start | never, it is fixed |
+| `/workspace/sessions/home/*` | whatever those sessions cloned | the sweep, 30 days after the newest file changed |
 | `/workspace/sessions/bridge-<id>/` | one on-demand session: its clones | the sweep, once claude.ai reports the session archived or deleted |
 | `/workspace/sessions/scheduled-<name>-<time>/` | one scheduled session: its clones | the sweep, once claude.ai reports the session archived or deleted |
 | any other folder in `/workspace/sessions/` | belongs to no session | the sweep, 30 days after the newest file changed |
@@ -129,7 +129,7 @@ Background sessions run under Claude Code's own supervisor process inside the po
 - **A session folder goes when claude.ai reports its session archived or deleted.** An active session keeps its
   folder at any age. A `bridge-<id>` folder carries the session ID in its name. A scheduled session's ID is in
   Claude Code's job record, `~/.claude/jobs/*/state.json`. A folder with no ID goes 30 days after its newest
-  file changed, and so do the home session's subfolders.
+  file changed, and so do the subfolders of `home`.
 - **An undocumented endpoint.** `GET /v1/code/sessions/<id>` on api.anthropic.com is what Claude Code itself
   reads. A Claude Code release can change it. Any answer but `archived`, `active` or a 404 keeps the folder.
 - **The sweep borrows the running server's access token.** It never refreshes the token, because a refresh token
