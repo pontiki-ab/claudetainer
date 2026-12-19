@@ -132,6 +132,7 @@ install_plugins
 keep_environment
 /usr/local/lib/claudetainer/bg-sessions.sh resume || log "resuming scheduled sessions failed"
 /usr/local/lib/claudetainer/wake.sh run &
+/usr/local/lib/claudetainer/archive-server-session.sh &
 
 cd "$SERVER_DIR"
 exec claude remote-control --spawn worktree --permission-mode bypassPermissions

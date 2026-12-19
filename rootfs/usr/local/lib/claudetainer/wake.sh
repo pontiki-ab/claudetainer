@@ -19,8 +19,6 @@ source "$(dirname "$0")/session-api.sh"
 RECORDS="$CONFIG/sessions"
 SAVED="$CONFIG/.claudetainer-stopped.json"
 STARTED="$CONFIG/.claudetainer-started-at"
-# The server writes this when it registers. The folder name follows SERVER_DIR in claudetainer-start.
-POINTER="$CONFIG/projects/-workspace-sessions-home/bridge-pointer.json"
 SESSION_FILTER='select(.kind == "interactive" and .bridgeSessionId)'
 
 # A record's pid can belong to another process after a restart, so its start time must match too.
