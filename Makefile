@@ -78,7 +78,7 @@ lint-image:
 	shfmt -d -i 2 -ci -bn -sr $(SHELL_FILES)
 	hadolint --ignore DL3008 --ignore DL3018 --ignore DL3006 --failure-threshold info Dockerfile
 	yamllint -d '{extends: relaxed, rules: {line-length: disable, truthy: disable, colons: disable, empty-lines: disable}}' .github
-	actionlint -ignore 'unknown permission scope "copilot-requests"' -ignore 'label ".+" is unknown' .github/workflows/*.yaml
+	actionlint -ignore 'label ".+" is unknown' .github/workflows/*.yaml
 
 smoke: image
 	./test/smoke.sh $(IMAGE)
