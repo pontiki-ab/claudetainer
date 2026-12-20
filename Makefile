@@ -1,6 +1,6 @@
 GO_LINT_CONFIG     ?= .build/golangci.yaml
-CANONICAL_LINT_URL := https://raw.githubusercontent.com/yama6a/gha/v2/.golangci.yaml
-GOVULNCHECK_URL    := https://raw.githubusercontent.com/yama6a/gha/v2/scripts/govulncheck.sh
+CANONICAL_LINT_URL := https://raw.githubusercontent.com/pontiki-ab/gha/v2/.golangci.yaml
+GOVULNCHECK_URL    := https://raw.githubusercontent.com/pontiki-ab/gha/v2/scripts/govulncheck.sh
 IMAGE              ?= claudetainer:dev
 
 .PHONY: lint-config generate fmt fmt-check lint vet test cover vuln tidy tidy-check \
@@ -68,7 +68,7 @@ SHELL_FILES := rootfs/usr/local/bin/claudetainer-start rootfs/usr/local/bin/clau
 
 .PHONY: lint-image smoke login secret sealed-secret
 
-LOGIN_IMAGE     := ghcr.io/yama6a/claudetainer:latest
+LOGIN_IMAGE     := ghcr.io/pontiki-ab/claudetainer:latest
 LOGIN_NAMESPACE ?= claudetainer
 LOGIN_NAME      ?= claudetainer-claude-login
 

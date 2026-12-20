@@ -1,6 +1,6 @@
 # Image
 
-`ghcr.io/yama6a/claudetainer` is Docker's Claude Code sandbox image plus a pinned tool layer. It builds for amd64
+`ghcr.io/pontiki-ab/claudetainer` is Docker's Claude Code sandbox image plus a pinned tool layer. It builds for amd64
 and arm64. Procedures are in [runbooks/03_image.md](runbooks/03_image.md).
 
 ## Base

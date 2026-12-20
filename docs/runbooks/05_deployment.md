@@ -4,7 +4,7 @@ Why the chart looks the way it does: [../05_deployment.md](../05_deployment.md).
 
 ## First deploy
 
-1. Create the GitHub repo `yama6a/claudetainer`, public, and push this repo to it.
+1. Create the GitHub repo `pontiki-ab/claudetainer`, public, and push this repo to it.
 
 2. In gha, add claudetainer rows and run both scripts:
    - `scripts/repo-settings.sh`: `claudetainer | main | false | public | go / go,shell,yaml,build-amd64,build-arm64`
@@ -15,7 +15,7 @@ Why the chart looks the way it does: [../05_deployment.md](../05_deployment.md).
 4. Wait for the first release on main:
 
    ```bash
-   gh release list --repo yama6a/claudetainer --limit 1
+   gh release list --repo pontiki-ab/claudetainer --limit 1
    ```
 
    Expected: release `1`. Its deploy job fails, because the GitOps repo has no claudetainer chart yet. That
@@ -30,7 +30,7 @@ Why the chart looks the way it does: [../05_deployment.md](../05_deployment.md).
    This also adds the alert file `argo_apps/platform/charts/05_grafana/files/alerts/claudetainer.yaml`.
 
 6. In the GitOps repo, set the first pin in `argo_apps/workloads/charts/claudetainer/values.yaml` to the release
-   from step 4, for example `"ghcr.io/yama6a/claudetainer:1"`. From then on, each release's deploy job rewrites it.
+   from step 4, for example `"ghcr.io/pontiki-ab/claudetainer:1"`. From then on, each release's deploy job rewrites it.
 
 7. Seal the secrets: the Claude login from [04_login.md](04_login.md), and the PAT, the signing key, the
    talosconfig and the optional Context7 key from [06_access.md](06_access.md).

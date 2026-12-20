@@ -16,7 +16,7 @@ This session runs in a Kubernetes pod. Other Claude Code sessions run in the sam
 ## Tools
 
 No sudo, no apt. Put a missing tool in `~/.local/bin`, or add it to the image with a pull request to
-`yama6a/claudetainer`.
+`pontiki-ab/claudetainer`.
 
 | Area | Tools |
 |---|---|

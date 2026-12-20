@@ -8,7 +8,7 @@
   // Cadence is the cron in .github/workflows/renovate.yaml. Every merged bump releases and deploys, which
   // restarts the pod, so the build jobs in ci.yaml are what keep a broken pin off the cluster.
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["github>yama6a/gha:default.json5", "github>yama6a/gha:go.json5"],
+  extends: ["github>pontiki-ab/gha:default.json5", "github>pontiki-ab/gha:go.json5"],
 
   prConcurrentLimit: 5,
 

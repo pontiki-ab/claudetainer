@@ -1,4 +1,4 @@
-module github.com/yama6a/claudetainer
+module github.com/pontiki-ab/claudetainer
 
 go 1.27.5
 
