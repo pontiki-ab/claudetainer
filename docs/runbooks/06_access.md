@@ -5,10 +5,12 @@ the GitOps repo. Each step leaves a SealedSecret to commit.
 
 ## GitHub PAT
 
-1. Create a fine-grained token at GitHub, Settings, Developer settings, Fine-grained tokens:
-   - Resource owner: `yama6a`.
-   - Repository access: All repositories. A repo created later is then covered without a token change.
-   - Permissions: Contents, Pull requests and Workflows read and write. Actions and Metadata read.
+1. Create a classic token at GitHub, Settings, Developer settings, Personal access tokens, Tokens (classic):
+   - Scopes: `repo`, `workflow`, `read:org` and `read:packages`. Add `user` if sessions should read your Actions
+     billing.
+   - A classic token reaches every repo of your account and of each organization you belong to. A repo created
+     later, or moved to an organization, needs no token change. A fine-grained token reaches one owner only.
+   - Each organization must allow classic tokens: its Settings, Third-party Access, Personal access tokens.
 2. Save it to a file and seal it:
 
    ```bash
