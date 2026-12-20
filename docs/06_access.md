@@ -7,7 +7,7 @@ What a session can reach, with which credential, and the risks accepted with it.
 
 | Credential | Secret | Grants |
 |---|---|---|
-| Fine-grained GitHub PAT on yama6a | `claudetainer-github` | on all repos of the owner, so a new repo needs no token change: Contents, Pull requests and Workflows read/write, Actions and Metadata read |
+| Classic GitHub PAT of your account | `claudetainer-github` | every repo of your account and of your organizations, with admin rights on the ones you own: `repo`, `workflow`, `read:org`, `read:packages` |
 | SSH signing key | `claudetainer-signing-key` | signs commits as you. Registered on GitHub as a signing key only |
 | Claude login | `claudetainer-claude-login` | the Max subscription, see [04_login.md](04_login.md) |
 | ServiceAccount `claudetainer` | none, projected token | cluster-admin |
@@ -51,8 +51,9 @@ and the default ServiceAccount.
 
 ## Decisions
 
-- **Your own account, a fine-grained PAT.** No second account or GitHub App to run. Cost: you cannot approve a
-  session's PR yourself. Your repos require no reviews, so this changes nothing today.
+- **Your own account, a classic PAT.** No second account or GitHub App to run, and one token covers your repos and
+  your organizations' repos. A fine-grained token reaches one owner only. Cost: the token can change settings and
+  branch protection of every repo you own, and you cannot approve a session's PR yourself.
 - **A dedicated signing key.** Your laptop key never leaves the laptop. Revoke the pod's key on GitHub if it
   leaks.
 - **cluster-admin.** Sessions can debug and fix anything. Cost: see the risks below.
@@ -71,6 +72,7 @@ above. It can:
 - act as cluster admin, and delete volumes whose data Argo CD cannot restore.
 - push to the GitOps repo's main, which needs no PR and no review. Argo CD applies it to the cluster.
 - push a branch whose workflow reads repo secrets such as DEPLOY_TOKEN.
+- change the settings and branch protection of every repo you own.
 - reach Argo CD's API, which grants admin to anonymous callers inside the cluster.
 - read or change every other session's folder, since all sessions run as one user.
 
