@@ -12,7 +12,7 @@ built.
 | `cmd/login-exporter/` | the sidecar that serves the login expiry as metrics. Go, org conventions |
 | `test/smoke.sh` | checks a built image: every tool, its exact version, its path |
 | `renovate.json5` | which manager owns which pin |
-| `.github/workflows/` | CI, release and deploy, Renovate. All call yama6a/gha |
+| `.github/workflows/` | CI, release and deploy, Renovate. All call pontiki-ab/gha |
 | `Makefile` | a copy of gha's `templates/Makefile.go`, with the image targets below it |
 | `docs/NN_topic.md` | decisions. `docs/runbooks/NN_topic.md` holds the procedures |
 | `chart-draft/` | gitignored. The chart for the GitOps repo, until it moves there |

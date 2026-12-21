@@ -4,6 +4,7 @@ name: build-and-push
 on:
   push:
     branches: [main]
+  workflow_dispatch: # rebuild and deploy without a code change, such as after a repo move
 
 # Don't run two image builds for main at the same time.
 concurrency:
@@ -13,7 +14,7 @@ concurrency:
 jobs:
   build-push:
     # One native runner per architecture: the apt and Playwright installs are slow and fragile under QEMU.
-    uses: yama6a/gha/.github/workflows/docker-build-release-multiarch.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release-multiarch.yaml@v2
     with:
       registry-cache: true # skips the tool installs while the stages above them are unchanged
       build-args: OS_UPDATES_RUN=${{ github.run_id }} # a new value per run, so the apt-get upgrade step never comes from the cache
@@ -25,7 +26,7 @@ jobs:
 
   deploy:
     needs: build-push
-    uses: yama6a/gha/.github/workflows/deploy-gitops.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/deploy-gitops.yaml@v2
     permissions: {} # nothing from THIS repo is needed; DEPLOY_TOKEN carries the rights
     with:
       tag: ${{ needs.build-push.outputs.version }}
