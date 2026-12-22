@@ -2,7 +2,7 @@
 
 # Global scope. Redeclare each ARG bare above the RUN that uses it, so a bump rebuilds from there down.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_VERSION=2.1.353
+ARG CLAUDE_VERSION=2.1.355
 # renovate: datasource=git-refs depName=https://github.com/anthropics/claude-plugins-official branch=main
 ARG CLAUDE_PLUGINS_REF=c9308d8f85c0dd11919e9c9620743e5246980241
 # renovate: datasource=npm depName=@playwright/mcp
@@ -48,7 +48,7 @@ ARG PGCLI_VERSION=4.7.1
 # renovate: datasource=docker depName=postgres
 ARG PG_MAJOR=19
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.14
+ARG MISE_VERSION=v2026.12.15
 # renovate: datasource=github-releases depName=composer/composer
 ARG COMPOSER_VERSION=2.11.4
 # renovate: datasource=npm depName=intelephense
@@ -64,7 +64,7 @@ ARG HADOLINT_VERSION=v2.17.0
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=45.44.5
+ARG RENOVATE_VERSION=45.48.0
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.3
 # renovate: datasource=github-releases depName=go-delve/delve
