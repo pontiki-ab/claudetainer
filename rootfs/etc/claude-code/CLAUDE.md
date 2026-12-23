@@ -55,6 +55,9 @@ All sessions share one memory limit. When the pod reaches it, the pod restarts a
 - PHP `memory_limit` is 1G. Raise it for one command only: `php -d memory_limit=2G ...`,
   `phpstan analyse --memory-limit=2G`, `COMPOSER_MEMORY_LIMIT=2G composer update`.
 - Never raise it in an ini file or with `export`.
+- Cap each process of a batch over many files or untrusted input, for example 3 GiB per process:
+  `(ulimit -d 3145728; python parse.py "$file")`. The value is in KiB. Without a cap, one bad file can fill the
+  pod's memory in under a minute. The number of parallel processes times the cap must fit the pod's limit.
 
 ## Cluster
 
