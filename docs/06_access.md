@@ -71,7 +71,7 @@ above. It can:
 
 - act as cluster admin, and delete volumes whose data Argo CD cannot restore.
 - push to the GitOps repo's main, which needs no PR and no review. Argo CD applies it to the cluster.
-- push a branch whose workflow reads repo secrets such as DEPLOY_TOKEN.
+- push a branch whose workflow reads organization secrets such as DEPLOY_APP_PRIVATE_KEY.
 - change the settings and branch protection of every repo you own.
 - reach Argo CD's API, which grants admin to anonymous callers inside the cluster.
 - read or change every other session's folder, since all sessions run as one user.
