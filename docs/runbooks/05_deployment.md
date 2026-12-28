@@ -10,7 +10,7 @@ Why the chart looks the way it does: [../05_deployment.md](../05_deployment.md).
    - `scripts/repo-settings.sh`: `claudetainer | main | false | public | go / go,shell,yaml,build-amd64,build-arm64`
    - `scripts/rollout-renovate-caller.sh`: `claudetainer | main |`
 
-3. Set the repo secrets `DEPLOY_TOKEN` and `RENOVATE_TOKEN`, the same tokens the other app repos use.
+3. Set no repo secret. Deploys and Renovate act as the GitHub Apps `pontiki-deploy` and `pontiki-renovate`, whose client IDs and keys are organization variables and secrets.
 
 4. Wait for the first release on main:
 
