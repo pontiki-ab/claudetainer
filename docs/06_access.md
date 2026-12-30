@@ -24,30 +24,30 @@ Cilium runs with `policyAuditMode: true`. Every policy below only logs a would-b
 
 | Policy | Ingress | Egress |
 |---|---|---|
-| `claudetainer` | vmagent on port 9100 | DNS, the internet on any port, the API server, claudetainer-scratch, the nodes on port 50000 |
+| `claudetainer` | vmagent on port 9100 | DNS, the internet on any port, the API server, every pod, the nodes on port 50000 |
 | `claudetainer-scratch-wipe` | none | DNS, the API server |
 | `claudetainer-scheduled-session` | none | DNS, the API server |
 | `claudetainer-sweep` | none | DNS, the API server |
-| `scratch` in claudetainer-scratch | from claudetainer and from pods in the namespace | DNS, the internet, pods in the namespace |
+| `claudetainer-scratch` | from claudetainer and from other scratch pods | DNS, the internet, other scratch pods |
 
-## Scratch namespace
+## Jobs and experiments
 
-`claudetainer-scratch` is where sessions deploy experiments. The operator's Claude config tells them so. The
-chart sets `CLAUDETAINER_DEFAULT_NAMESPACE` to it, so their kubeconfig defaults to it. Nothing enforces it: cluster-admin reaches every namespace.
+Sessions run heavy commands as Jobs and deploy experiments in their own namespace, `claudetainer`. A scratch pod
+is one with the label `claudetainer/scratch: "true"`. The operator's Claude config tells sessions to set that
+label and the PriorityClass `claudetainer-job`. Nothing enforces it: cluster-admin reaches every namespace.
 
-| Limit | Value |
-|---|---|
-| memory | 2 GiB requests and limits |
-| cpu | 1 core of requests |
-| pods | 10 |
-| volumes | 20 GiB of PVC requests |
-| LoadBalancer and NodePort Services | 0 |
-| container defaults | 50m and 64 MiB requested, 256 MiB limit |
+- **Job pod on the sessions' node.** It mounts the workspace and cache volumes next to the sessions' pod, so it
+  needs no copy of the code and no cold cache. Both volumes are ReadWriteOnce, which allows any number of pods on
+  one node.
+- **Quota.** A ResourceQuota scoped to the PriorityClass caps memory, CPU and pods of scratch pods only. The
+  sessions' pod has no PriorityClass, so the quota never counts it.
+- **PriorityClass.** Its value is below 0 and its `preemptionPolicy` is `Never`. A scratch pod never evicts
+  another pod, and the scheduler evicts scratch pods first.
 
-The CronJob `claudetainer-scratch-wipe` deletes every object older than 7 days, and every finished pod at any age.
-A finished pod is never ready again, so it fires the cluster's pod-not-ready alert until someone deletes it. The
-wipe skips objects Argo CD manages, objects with an owner, which garbage collection removes, and `kube-root-ca.crt`
-and the default ServiceAccount.
+The CronJob `claudetainer-scratch-wipe` deletes every scratch object older than 7 days, and every finished scratch
+pod at any age. A finished pod is never ready again, so it fires the cluster's pod-not-ready alert until someone
+deletes it. The wipe selects by the label only, so it never touches the sessions' pod. It also skips objects
+Argo CD manages and objects with an owner, which garbage collection removes.
 
 ## Decisions
 
@@ -60,7 +60,6 @@ and the default ServiceAccount.
 - **Talos read-only.** Enough to read logs and node state. A reader certificate cannot change a node.
 - **Egress to the internet on every port.** Tasks fetch from arbitrary hosts. Cost: every LAN host outside the
   cluster is reachable too, the NAS and the router included.
-- **LoadBalancers blocked in scratch.** One would take a LAN IP from Cilium's pool.
 - **The Context7 key through a headersHelper, not an environment variable.** Secrets stay files, so the key never
   reaches the environment of Bash commands. The Secret is optional: the pod starts without it.
 

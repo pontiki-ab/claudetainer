@@ -19,7 +19,7 @@ a copy of personal Claude config.
 | [03_image.md](docs/03_image.md) | base image, tools, plugins, CI and release |
 | [04_login.md](docs/04_login.md) | the Claude login and its renewal |
 | [05_deployment.md](docs/05_deployment.md) | the chart, volumes, the pod |
-| [06_access.md](docs/06_access.md) | credentials, network, scratch namespace, accepted risks |
+| [06_access.md](docs/06_access.md) | credentials, network, Jobs and experiments, accepted risks |
 | [07_verify.md](docs/07_verify.md) | claims to test after the first deploy |
 
 Procedures are in [docs/runbooks/](docs/runbooks/).
