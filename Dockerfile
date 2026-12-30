@@ -48,7 +48,7 @@ ARG PGCLI_VERSION=4.8.1
 # renovate: datasource=docker depName=postgres
 ARG PG_MAJOR=19
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.20
+ARG MISE_VERSION=v2026.12.21
 # renovate: datasource=github-releases depName=composer/composer
 ARG COMPOSER_VERSION=2.11.4
 # renovate: datasource=npm depName=intelephense
@@ -60,11 +60,11 @@ ARG SHFMT_VERSION=v3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
 ARG ACTIONLINT_VERSION=v1.7.12
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ARG HADOLINT_VERSION=v2.18.0
+ARG HADOLINT_VERSION=v2.19.0
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=npm depName=renovate
-ARG RENOVATE_VERSION=45.56.4
+ARG RENOVATE_VERSION=45.60.0
 # renovate: datasource=npm depName=prettier
 ARG PRETTIER_VERSION=3.10.3
 # renovate: datasource=github-releases depName=go-delve/delve
