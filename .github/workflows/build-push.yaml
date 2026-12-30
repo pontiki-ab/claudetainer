@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build-push:
     # One native runner per architecture: the apt and Playwright installs are slow and fragile under QEMU.
-    uses: pontiki-ab/gha/.github/workflows/docker-build-release-multiarch.yaml@4ef99a1deca124d06971e6c1dde1e48e07274380 # v2.7.0
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release-multiarch.yaml@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
     with:
       registry-cache: true # skips the tool installs while the stages above them are unchanged
       build-args: OS_UPDATES_RUN=${{ github.run_id }} # a new value per run, so the apt-get upgrade step never comes from the cache
@@ -29,7 +29,7 @@ jobs:
 
   deploy:
     needs: build-push
-    uses: pontiki-ab/gha/.github/workflows/deploy-gitops.yaml@5aab2e63c9fa8d52cd93461400c4c547704fd6ba # v2.5.0
+    uses: pontiki-ab/gha/.github/workflows/deploy-gitops.yaml@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
     permissions: {} # nothing from THIS repo is needed; the deploy app token carries the rights
     with:
       tag: ${{ needs.build-push.outputs.version }}
