@@ -14,7 +14,7 @@ in `chart-draft/`, which git ignores. Procedures are in [runbooks/05_deployment.
 | ConfigMap `claudetainer-user-config` | claudetainer | your personal Claude config |
 | 5 SealedSecrets | claudetainer | GitHub PAT, Claude login, signing key, talosconfig, Context7 key (optional) |
 | ServiceAccount and ClusterRoleBinding | claudetainer | cluster-admin |
-| Namespace, ResourceQuota, LimitRange | claudetainer-scratch | see [06_access.md](06_access.md) |
+| PriorityClass `claudetainer-job`, ResourceQuota scoped to it | claudetainer | see [06_access.md](06_access.md) |
 | CronJob `claudetainer-scratch-wipe` | claudetainer | daily at 03:00 UTC |
 | CronJob `claudetainer-scheduled-<name>` | claudetainer | one per entry in `scheduledSessions`, see [02_sessions.md](02_sessions.md) |
 | ServiceAccount, Role and RoleBinding `claudetainer-scheduled-session` | claudetainer | exec into the claudetainer pod only |
@@ -22,7 +22,7 @@ in `chart-draft/`, which git ignores. Procedures are in [runbooks/05_deployment.
 | CronJob `claudetainer-sweep-cache` | claudetainer | hourly, the cache part of the sweep only |
 | ServiceAccount, Role and RoleBinding `claudetainer-sweep` | claudetainer | exec into the claudetainer pod only |
 | Grafana alert file `claudetainer.yaml` | `argo_apps/platform/charts/05_grafana/files/alerts/` | the login expiry rule, see [04_login.md](04_login.md) |
-| 5 CiliumNetworkPolicies | both | see [06_access.md](06_access.md) |
+| 5 CiliumNetworkPolicies | claudetainer | see [06_access.md](06_access.md) |
 
 ## Pod
 
@@ -36,7 +36,7 @@ in `chart-draft/`, which git ignores. Procedures are in [runbooks/05_deployment.
 | user | uid and gid 1000, `fsGroup` 1000, `OnRootMismatch` | a fresh Longhorn volume mounts as root. Without `OnRootMismatch`, every start chowns 100 GiB |
 | probes | none | the container exits when the server exits |
 | sidecar | `login-exporter`, 16 MiB request, 32 MiB limit, read-only root filesystem | reads the config volume read-only |
-| `CLAUDETAINER_DEFAULT_NAMESPACE` | `claudetainer-scratch` | the default namespace in each session's kubeconfig. Unset means `default` |
+| `CLAUDETAINER_DEFAULT_NAMESPACE` | `claudetainer` | the default namespace in each session's kubeconfig. Unset means `default` |
 | labels | `app`, `longhorn-replica-affinity/enabled` | the webhook prefers nodes that hold the volumes' replicas |
 
 ## Personal config
