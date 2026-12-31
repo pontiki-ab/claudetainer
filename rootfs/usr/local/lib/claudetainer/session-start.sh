@@ -15,8 +15,8 @@ home="$folder/.home"
 mkdir -p "$home/.kube"
 
 # tokenFile, not an inline token: the projected ServiceAccount token rotates while the session runs.
-if [ ! -f "$home/.kube/config" ]; then
-  cat > "$home/.kube/config" << EOF
+# Written on every start, so a resumed session gets a changed CLAUDETAINER_DEFAULT_NAMESPACE.
+cat > "$home/.kube/config" << EOF
 apiVersion: v1
 kind: Config
 clusters:
@@ -36,8 +36,7 @@ contexts:
       namespace: ${CLAUDETAINER_DEFAULT_NAMESPACE:-default}
 current-context: in-cluster
 EOF
-  chmod 0600 "$home/.kube/config"
-fi
+chmod 0600 "$home/.kube/config"
 
 cat >> "$CLAUDE_ENV_FILE" << EOF
 export HOME="$home"
