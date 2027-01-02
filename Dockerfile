@@ -48,7 +48,7 @@ ARG PGCLI_VERSION=4.8.1
 # renovate: datasource=docker depName=postgres
 ARG PG_MAJOR=19
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.23
+ARG MISE_VERSION=v2027.1.0
 # renovate: datasource=github-releases depName=composer/composer
 ARG COMPOSER_VERSION=2.11.4
 # renovate: datasource=npm depName=intelephense
